@@ -1,0 +1,9 @@
+CompileFlags:
+  Remove:
+    - -fstack-usage
+    - -fcyclomatic-complexity
+    - --specs=*
+    - -specs=*
+
+Diagnostics:
+  UnusedIncludes: None

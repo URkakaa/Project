@@ -1,0 +1,12 @@
+# 构建产物与缓存
+stm32f07/demo/build/
+stm32f07/demo/.cache/
+stm32f07/demo/compile_commands.json
+stm32f07/demo/nvim.log
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
