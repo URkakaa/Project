@@ -20,4 +20,4 @@
 3. `stm32f07/demo` 中 CubeMX 生成文件只在 `USER CODE BEGIN/END` 间改；勿手改 `cmake/stm32cubemx/CMakeLists.txt`。
 
 ## 4. 变更记录
-- 2026-12-23：新增根 `.gitignore` 与根 `AGENTS.md`；首次提交 `542d900`（本地）；推送 `origin/main` 需用户 GitHub 凭据（PAT），本机无 helper/SSH/gh。
+- 2026-12-23：新增根 `.gitignore`、根 `AGENTS.md`；首推 `origin/main` 成功。认证改用 SSH（`~/.ssh/id_ed25519`，remote `git@github.com:URkakaa/Project.git`）。
