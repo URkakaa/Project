@@ -50,7 +50,7 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 4. **验证原则**：改完代码若工具链可用，至少跑一次 `Debug` 构建并报告 Flash/RAM 占用。
 
 ## 6. 工作状态与交接记录
-- **当前状态**：`main.c` 主循环在 `USER CODE BEGIN 3` 内实现 PB2(LED_BZ) 亮 3s（SET）+ 灭 0.5s（RESET）循环；已编译并烧录验证（FLASH 5960 B / RAM 1584 B）。注意：主循环代码必须放在 `USER CODE BEGIN 3` 内，否则被 CubeMX 覆盖。
+- **当前状态**：`main.c` 主循环在 `USER CODE BEGIN 3` 内实现 PB2(LED_Board) 亮 3s（SET）+ 灭 0.5s（RESET）循环；已编译并烧录验证（FLASH 5960 B / RAM 1584 B）。注意：主循环代码必须放在 `USER CODE BEGIN 3` 内，否则被 CubeMX 覆盖。
 - **待办/下一步**：
   - [x] 确认工具链与烧录器：`/usr/sbin/arm-none-eabi-gcc`、`openocd` + 板载 CMSIS-DAP
   - [ ] 按需求开始功能开发（如 `LED_BZ` 驱动测试、补充外设配置）
@@ -67,3 +67,4 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 - `2026-12-23` | LED 改为亮3s/灭0.5s（SET+3000 / RESET+500）| [main.c](Core/Src/main.c)（FLASH 5960 B / RAM 1584 B，烧录 Verified OK）
 - `2026-12-23` | 新增 PB1 输出（推挽/低速/初始高电平）：改 `demo.ioc` 并 CubeMX CLI 重新生成 `gpio.c`；CLI 输出到 `Src/Inc`，已同步回 `Core/` 并清理临时目录 | [demo.ioc](demo.ioc) [gpio.c](Core/Src/gpio.c)（FLASH 5972 B / RAM 1584 B，烧录 Verified OK）
 - `2026-12-23` | 移除 PB1；PB0 配置为输出并命名 `LED_Board`（`LED_Board_Pin`/`LED_Board_GPIO_Port`）；同步 `main.h`、`gpio.c`（用户 `main.c` 无 PB1 引用无需改动）| [demo.ioc](demo.ioc) [main.h](Core/Inc/main.h) [gpio.c](Core/Src/gpio.c)（FLASH 5960 B / RAM 1584 B，烧录 Verified OK）
+- `2026-12-23` | 移除 PB0；PB2 标签由 `LED_BZ` 改为 `LED_Board`；同步 `main.c` 用户代码（`LED_Board_Pin`/`LED_Board_GPIO_Port`）、`main.h`、`gpio.c` | [demo.ioc](demo.ioc) [main.c](Core/Src/main.c)（FLASH 5960 B / RAM 1584 B，烧录 Verified OK）
