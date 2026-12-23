@@ -21,8 +21,7 @@
 ## 3. 当前引脚与外设（同步自 `demo.ioc`）
 | 引脚 | 模式/信号 | 宏/标签 | 备注 |
 | :--- | :--- | :--- | :--- |
-| `PB2` | `GPIO_Output` | `LED_BZ_Pin` / `LED_BZ_GPIO_Port` (`GPIOB`) | 默认 `RESET`，推挽低速 |
-| `PB0` | `GPIO_Output` | `LED_Board_Pin` / `LED_Board_GPIO_Port` (`GPIOB`) | 默认 `RESET`，推挽低速 |
+| `PB2` | `GPIO_Output` | `LED_Board_Pin` / `LED_Board_GPIO_Port` (`GPIOB`) | 默认 `RESET`，推挽低速 |
 | `PA13`/`PA14` | SWD | `SWDIO` / `SWCLK` | 调试下载 |
 | `PH0`/`PH1` | HSE | `OSC_IN` / `OSC_OUT` | 8 MHz 外部晶振 |
 
