@@ -22,6 +22,7 @@
 | 引脚 | 模式/信号 | 宏/标签 | 备注 |
 | :--- | :--- | :--- | :--- |
 | `PB2` | `GPIO_Output` | `LED_BZ_Pin` / `LED_BZ_GPIO_Port` (`GPIOB`) | 默认 `RESET`，推挽低速 |
+| `PB1` | `GPIO_Output` | `GPIOB` / `GPIO_PIN_1`（未设标签） | 默认 `SET`，推挽低速，无上下拉 |
 | `PA13`/`PA14` | SWD | `SWDIO` / `SWCLK` | 调试下载 |
 | `PH0`/`PH1` | HSE | `OSC_IN` / `OSC_OUT` | 8 MHz 外部晶振 |
 
@@ -63,3 +64,4 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 - `2026-12-23` | LED 改为亮2s/灭1s（WritePin SET+2000 / RESET+1000）| [main.c](Core/Src/main.c)（FLASH 5960 B / RAM 1584 B，烧录 Verified OK）
 - `2026-12-23` | LED 改为亮5s/灭2s（SET+5000 / RESET+2000）| [main.c](Core/Src/main.c)（FLASH 5960 B，烧录 Verified OK）
 - `2026-12-23` | LED 改为亮3s/灭0.5s（SET+3000 / RESET+500）| [main.c](Core/Src/main.c)（FLASH 5960 B / RAM 1584 B，烧录 Verified OK）
+- `2026-12-23` | 新增 PB1 输出（推挽/低速/初始高电平）：改 `demo.ioc` 并 CubeMX CLI 重新生成 `gpio.c`；CLI 输出到 `Src/Inc`，已同步回 `Core/` 并清理临时目录 | [demo.ioc](demo.ioc) [gpio.c](Core/Src/gpio.c)（FLASH 5972 B / RAM 1584 B，烧录 Verified OK）
