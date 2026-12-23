@@ -21,3 +21,4 @@
 
 ## 4. 变更记录
 - 2026-12-23：新增根 `.gitignore`、根 `AGENTS.md`；首推 `origin/main` 成功。认证改用 SSH（`~/.ssh/id_ed25519`，remote `git@github.com:URkakaa/Project.git`）。
+- 2026-12-23：`demo` 已可编译烧录（arm-none-eabi-gcc + openocd + 板载 CMSIS-DAP），命令见 `stm32f07/demo/BUILD_FLASH.md`。

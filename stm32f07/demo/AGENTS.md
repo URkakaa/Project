@@ -33,8 +33,13 @@
 cmake --preset Debug && cmake --build --preset Debug      # -O0 -g3 -> build/Debug/demo.elf
 cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Release/demo.elf
 ```
-- 已探测工具：`cmake 4.5.2`、`ninja 1.13.2`。
-- 当前 PATH 未检测到：`arm-none-eabi-gcc`、`openocd`、`st-flash`、`JLinkExe`、`pyocd`（构建/烧录前需确认安装路径或环境变量）。
+- 工具链已装：`arm-none-eabi-gcc 16.2.0`、`openocd 0.12.0`、`cmake 4.5.2`、`ninja 1.13.2`。
+- 烧录器：板载 **CMSIS-DAP**（USB `0483:572a`，可执行 `lsusb -d 0483:` 确认），另带 CDC `/dev/ttyACM0` 串口。
+- **编译+烧录完整说明见 [BUILD_FLASH.md](BUILD_FLASH.md)**。速记：
+  ```bash
+  cmake --build --preset Debug
+  openocd -f interface/cmsis-dap.cfg -f target/stm32f4x.cfg -c "program build/Debug/demo.elf verify reset exit"
+  ```
 
 ## 5. 开发约束
 1. **CubeMX 保护**：修改 `Core/` 内生成文件时，代码必须写在 `/* USER CODE BEGIN ... */` 与 `/* USER CODE END ... */` 之间；不要手改 `cmake/stm32cubemx/CMakeLists.txt`。
@@ -43,9 +48,9 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 4. **验证原则**：改完代码若工具链可用，至少跑一次 `Debug` 构建并报告 Flash/RAM 占用。
 
 ## 6. 工作状态与交接记录
-- **当前状态**：`main.c` 已在 `USER CODE BEGIN 2` 将 `PB2` (`LED_BZ`) 拉高，主循环为空；尚未安装 `arm-none-eabi-gcc` 编译验证。
+- **当前状态**：`main.c` 主循环在 `USER CODE BEGIN 3` 内实现 PB2(LED_BZ) 亮 2s（SET）+ 灭 1s（RESET）循环；已编译并烧录验证（FLASH 5960 B / RAM 1584 B）。注意：主循环代码必须放在 `USER CODE BEGIN 3` 内，否则被 CubeMX 覆盖。
 - **待办/下一步**：
-  - [ ] 确认 `arm-none-eabi-gcc` 及烧录器安装位置
+  - [x] 确认工具链与烧录器：`/usr/sbin/arm-none-eabi-gcc`、`openocd` + 板载 CMSIS-DAP
   - [ ] 按需求开始功能开发（如 `LED_BZ` 驱动测试、补充外设配置）
 - **维护规则**：每次完成阶段性工作后，更新“当前状态/待办”，并在下方追加 1 行精简记录（格式：`YYYY-MM-DD | 做了什么 | 关键文件/验证结果`）。超过 15 条时合并旧条目或迁出到 `WORKLOG.md`。
 
@@ -53,3 +58,6 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 - `2026-12-22` | 初始化 `AGENTS.md`，记录 MCU/时钟/引脚/构建配置与当前环境状态 | [AGENTS.md](AGENTS.md)（未执行构建：PATH 中缺少 `arm-none-eabi-gcc`）
 - `2026-12-22` | 新增 `compile_flags.txt` 与 `.clangd` 修复 `clangd` 报错 | `main.c`/`gpio.c`/`stm32f4xx_it.c`/`stm32f4xx_hal_msp.c`/`system_stm32f4xx.c` 均为 0 errors（`syscalls.c`/`sysmem.c` 仍缺 newlib 头文件，装好工具链后改用 `build/Debug/compile_commands.json`）
 - `2026-12-22` | 在 `main.c` 启动后将 `LED_BZ` (`PB2`) 置高 | [main.c](Core/Src/main.c)（`clangd` 0 errors；缺 `arm-none-eabi-gcc` 未编译）
+- `2026-12-23` | 确认工具链/烧录器，完成 Debug 编译与 CMSIS-DAP 烧录校验；新增 `BUILD_FLASH.md` 汇总编译/烧录命令 | [BUILD_FLASH.md](BUILD_FLASH.md)（FLASH 5944 B，RAM 1584 B，Verified OK）
+- `2026-12-23` | 修复 LED 不闪烁：低电平后缺 `HAL_Delay`（原为拉高1s、拉低即循环→常亮）；改为 Toggle+500ms 并移入 `USER CODE BEGIN 3` | [main.c](Core/Src/main.c)（FLASH 5992 B，烧录 Verified OK）
+- `2026-12-23` | LED 改为亮2s/灭1s（WritePin SET+2000 / RESET+1000）| [main.c](Core/Src/main.c)（FLASH 5960 B / RAM 1584 B，烧录 Verified OK）
