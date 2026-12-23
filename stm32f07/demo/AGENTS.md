@@ -48,7 +48,7 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 4. **验证原则**：改完代码若工具链可用，至少跑一次 `Debug` 构建并报告 Flash/RAM 占用。
 
 ## 6. 工作状态与交接记录
-- **当前状态**：`main.c` 主循环在 `USER CODE BEGIN 3` 内实现 PB2(LED_BZ) 亮 2s（SET）+ 灭 1s（RESET）循环；已编译并烧录验证（FLASH 5960 B / RAM 1584 B）。注意：主循环代码必须放在 `USER CODE BEGIN 3` 内，否则被 CubeMX 覆盖。
+- **当前状态**：`main.c` 主循环在 `USER CODE BEGIN 3` 内实现 PB2(LED_BZ) 亮 5s（SET）+ 灭 2s（RESET）循环；已编译并烧录验证（FLASH 5960 B / RAM 1584 B）。注意：主循环代码必须放在 `USER CODE BEGIN 3` 内，否则被 CubeMX 覆盖。
 - **待办/下一步**：
   - [x] 确认工具链与烧录器：`/usr/sbin/arm-none-eabi-gcc`、`openocd` + 板载 CMSIS-DAP
   - [ ] 按需求开始功能开发（如 `LED_BZ` 驱动测试、补充外设配置）
@@ -61,3 +61,4 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 - `2026-12-23` | 确认工具链/烧录器，完成 Debug 编译与 CMSIS-DAP 烧录校验；新增 `BUILD_FLASH.md` 汇总编译/烧录命令 | [BUILD_FLASH.md](BUILD_FLASH.md)（FLASH 5944 B，RAM 1584 B，Verified OK）
 - `2026-12-23` | 修复 LED 不闪烁：低电平后缺 `HAL_Delay`（原为拉高1s、拉低即循环→常亮）；改为 Toggle+500ms 并移入 `USER CODE BEGIN 3` | [main.c](Core/Src/main.c)（FLASH 5992 B，烧录 Verified OK）
 - `2026-12-23` | LED 改为亮2s/灭1s（WritePin SET+2000 / RESET+1000）| [main.c](Core/Src/main.c)（FLASH 5960 B / RAM 1584 B，烧录 Verified OK）
+- `2026-12-23` | LED 改为亮5s/灭2s（SET+5000 / RESET+2000）| [main.c](Core/Src/main.c)（FLASH 5960 B，烧录 Verified OK）
