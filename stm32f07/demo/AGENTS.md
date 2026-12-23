@@ -36,6 +36,7 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 ```
 - 工具链已装：`arm-none-eabi-gcc 16.2.0`、`openocd 0.12.0`、`cmake 4.5.2`、`ninja 1.13.2`。
 - 烧录器：板载 **CMSIS-DAP**（USB `0483:572a`，可执行 `lsusb -d 0483:` 确认），另带 CDC `/dev/ttyACM0` 串口。
+- **CubeMX CLI 重新生成**：`stm32cubemx -q <script>`（脚本内 `config load <abs>.ioc` / `generate code <abs刚 demo目录>` / `exit_mx`）；CLI 会把代码写到 `<目录>/Src`、`<目录>/Inc` 而非 `Core/`，需比对后拷回 `Core/Src`、`Core/Inc` 并删除临时 `Src/Inc/MXTmpFiles`。
 - **编译+烧录完整说明见 [BUILD_FLASH.md](BUILD_FLASH.md)**。速记：
   ```bash
   cmake --build --preset Debug
