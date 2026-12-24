@@ -1,0 +1,9 @@
+# AGENTS.md — Project/C++（基础语法练习）
+
+## 1. 环境要点
+- 本机 Arch Linux + bash（`/bin/sh -> bash`），**不是 Windows**：`system("pause")` 无效会报 `sh: 行 1: pause: 未找到命令`，需用 `cin.get()` / `getchar()`。
+- 编译：`g++ Hollo_World.cpp -o Hello_World`（`.gitignore` 忽略 `a.out`、`Hello_World`、`*.o`）。
+- 仓库根 `/home/kakaa/Desktop/Project`，父级 `AGENTS.md` 记录了 git/SSH 凭据信息。
+
+## 2. 变更记录
+- 2026-12-24：`Hollo_World.cpp` 把 `system("pause")` 改为 `cin.get()`；新增 `.gitignore` 与本文件。
