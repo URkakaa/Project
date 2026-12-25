@@ -23,6 +23,7 @@
 3. 各子项目守住自己的约束（见子目录 AGENTS.md，如 CubeMX 只在 `USER CODE BEGIN/END` 间改代码）。
 
 ## 4. 大方向改动记录（细节见各子目录 AGENTS.md）
+- 2026-12-25：补充面向人的 `README.md`（仓库导航、三个子项目简介、构建入口）。
 - 2026-12-23：初始化仓库结构、`.gitignore`、根 AGENTS.md；启用 SSH 推送；STM32 demo 打通编译烧录。
 - 2026-12-24：新增 `C++/` 基础练习与 `Tasipi/` 泰山派串口工具，各自维护 AGENTS.md。
 - 2026-12-25：确立 AGENTS.md 分层规范——根文件记录大方向/里程碑，子目录文件记录对应项目细节与详细改动；STM32 的 AGENTS.md 由 `stm32f07/demo/` 上移到 `stm32f07/`。
