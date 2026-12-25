@@ -20,6 +20,7 @@
 #include "main.h"
 #include "gpio.h"
 #include "stm32f4xx_hal.h"
+#include "stm32f4xx_hal_gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -101,6 +102,8 @@ int main(void) {
     HAL_Delay(3000);
     HAL_GPIO_WritePin(LED_Board_GPIO_Port, LED_Board_Pin, GPIO_PIN_RESET);
     HAL_Delay(500);
+    HAL_GPIO_WritePin(LED_Board_GPIO_Port, LED_Board_Pin, GPIO_PIN_RESET);
+    HAL_Delay(200);
   }
   /* USER CODE END 3 */
 }
