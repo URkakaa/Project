@@ -20,5 +20,6 @@
 3. `stm32f07/demo` 中 CubeMX 生成文件只在 `USER CODE BEGIN/END` 间改；勿手改 `cmake/stm32cubemx/CMakeLists.txt`。
 
 ## 4. 变更记录
+- 2026-12-25：推送 `C++/Hollo_World.cpp`（Day/month 练习）与 `stm32f07/demo/Core/Src/main.c`（闪灯追加复位+200ms）；`Tasipi/AGENTS.md` 先前被误写成一份旧的家目录环境说明（以「# AGENTS.md — /home/kakaa 工作环境」开头），已用 git 恢复到 HEAD 版本，未随本次提交。
 - 2026-12-23：新增根 `.gitignore`、根 `AGENTS.md`；首推 `origin/main` 成功。认证改用 SSH（`~/.ssh/id_ed25519`，remote `git@github.com:URkakaa/Project.git`）。
 - 2026-12-23：`demo` 已可编译烧录（arm-none-eabi-gcc + openocd + 板载 CMSIS-DAP），命令见 `stm32f07/demo/BUILD_FLASH.md`。
