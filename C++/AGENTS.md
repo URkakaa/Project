@@ -7,3 +7,4 @@
 
 ## 2. 变更记录
 - 2026-12-24：`Hollo_World.cpp` 把 `system("pause")` 改为 `cin.get()`；新增 `.gitignore` 与本文件。
+- 2026-12-25：`Hollo_World.cpp` 新增 `#define Day 7` 与 `const int month = 12` 示例（宏/const 练习）。

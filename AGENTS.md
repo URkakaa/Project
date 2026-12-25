@@ -1,25 +1,28 @@
-# AGENTS.md — Project (STM32 学习/实验工程)
+# AGENTS.md — Project（总览：大方向 / 里程碑）
 
-> 精简记录，进工程先读本文件 + `stm32f07/demo/AGENTS.md`（含芯片/外设/构建细节）。
+> 进仓库先读本文件；具体项目的细节与详细变更记录见各子目录的 AGENTS.md：
+> - `stm32f07/AGENTS.md` — STM32F407VGT6（`stm32f07/demo` CubeMX 工程）芯片/外设/构建与详细记录
+> - `Tasipi/AGENTS.md` — 立创泰山派 RK3566 串口调试板卡信息与工具
+> - `C++/AGENTS.md` — C++ 基础语法练习环境与记录
 
-## 1. 工程速览
-- 仓库根：`/home/kakaa/Desktop/Project`，远端 `origin = https://github.com/URkakaa/Project.git`，默认分支 `main`。
-- `README.md`：仅标题 `# Project`。
-- `stm32f07/`：STM32 相关资料 + 一个 CubeMX 工程
-  - `天空星-STM32-引脚分配图.pdf`（1.5M，开发板引脚图）
-  - `demo/`：STM32F407VGT6 CubeMX+CMake 工程（细节见 `stm32f07/demo/AGENTS.md`）
-- `stm32f07/demo/Drivers/` 约 57M（HAL/CMSIS 源码，构建必需，随仓库提交）。
+## 1. 仓库速览
+- 仓库根：`/home/kakaa/Desktop/Project`，远端 `origin = git@github.com:URkakaa/Project.git`，默认分支 `main`。
+- 目录：
+  - `stm32f07/`：STM32 资料（引脚分配图 PDF）+ `demo/` CubeMX+CMake 工程
+  - `Tasipi/`：泰山派 RK3566 串口调试资料与 `serial_cmd.py`
+  - `C++/`：C++ 基础练习（`Hollo_World.cpp`）
+- 子目录 AGENTS.md 负责「具体项目细节 + 详细改动」；本文件只记「大方向决策、目录/规则变化、跨项目里程碑」。
 
 ## 2. 忽略规则（.gitignore）
 `stm32f07/demo/build/`、`.cache/`、`compile_commands.json`、`nvim.log`，及 `*.o *.d *.elf *.bin *.hex *.map *.lst`。
 - `Drivers/`、`cmake/stm32cubemx/` 等生成代码可提交；`build/` 绝不提交。
 
 ## 3. 开发约束
-1. 本机**无全局 git 身份**（无 `~/.gitconfig`），仓库内已设 local `user.name/user.email`。
-2. 本机无 `gh` CLI、无 `~/.ssh`、无 credential helper；HTTPS 推送需用户提供 PAT 或配置凭据。
-3. `stm32f07/demo` 中 CubeMX 生成文件只在 `USER CODE BEGIN/END` 间改；勿手改 `cmake/stm32cubemx/CMakeLists.txt`。
+1. 仓库内已设 local git 身份（`URkakaa <URkakaa@users.noreply.github.com>`）；本机无全局 `~/.gitconfig`。
+2. 推送用 SSH（`~/.ssh/config` 已把 github.com 指向 `ssh.github.com:443`，22 端口被墙）。
+3. 各子项目守住自己的约束（见子目录 AGENTS.md，如 CubeMX 只在 `USER CODE BEGIN/END` 间改代码）。
 
-## 4. 变更记录
-- 2026-12-25：推送 `C++/Hollo_World.cpp`（Day/month 练习）与 `stm32f07/demo/Core/Src/main.c`（闪灯追加复位+200ms）；`Tasipi/AGENTS.md` 先前被误写成一份旧的家目录环境说明（以「# AGENTS.md — /home/kakaa 工作环境」开头），已用 git 恢复到 HEAD 版本，未随本次提交。
-- 2026-12-23：新增根 `.gitignore`、根 `AGENTS.md`；首推 `origin/main` 成功。认证改用 SSH（`~/.ssh/id_ed25519`，remote `git@github.com:URkakaa/Project.git`）。
-- 2026-12-23：`demo` 已可编译烧录（arm-none-eabi-gcc + openocd + 板载 CMSIS-DAP），命令见 `stm32f07/demo/BUILD_FLASH.md`。
+## 4. 大方向改动记录（细节见各子目录 AGENTS.md）
+- 2026-12-23：初始化仓库结构、`.gitignore`、根 AGENTS.md；启用 SSH 推送；STM32 demo 打通编译烧录。
+- 2026-12-24：新增 `C++/` 基础练习与 `Tasipi/` 泰山派串口工具，各自维护 AGENTS.md。
+- 2026-12-25：确立 AGENTS.md 分层规范——根文件记录大方向/里程碑，子目录文件记录对应项目细节与详细改动；STM32 的 AGENTS.md 由 `stm32f07/demo/` 上移到 `stm32f07/`。
