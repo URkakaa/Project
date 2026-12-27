@@ -7,6 +7,7 @@
 -DUSE_HAL_DRIVER
 -DSTM32F407xx
 -DDEBUG
+-IBsp/tft
 -ICore/Inc
 -IDrivers/STM32F4xx_HAL_Driver/Inc
 -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy
