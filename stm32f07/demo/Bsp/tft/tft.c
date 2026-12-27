@@ -9,41 +9,30 @@
  * D4  → PB5    D5  → PB6    D6  → PB7    D7  → PB8
  * ================================================================== */
 
-/* ---------- 端口与引脚宏 ---------- */
-/* 控制引脚 */
-#define TFT_CS_PORT   GPIOC
-#define TFT_CS_PIN    GPIO_PIN_6
-#define TFT_RS_PORT   GPIOA
-#define TFT_RS_PIN    GPIO_PIN_8
-#define TFT_WR_PORT   GPIOA
-#define TFT_WR_PIN    GPIO_PIN_15
-#define TFT_RD_PORT   GPIOD
-#define TFT_RD_PIN    GPIO_PIN_0
-#define TFT_RST_PORT  GPIOD
-#define TFT_RST_PIN   GPIO_PIN_1
-
-/* 数据引脚 — 低 4 位在 PORTD[7:4], 高 4 位在 PORTB[8:5] */
-#define TFT_DATA_L_PORT  GPIOD
+/* ---------- 端口与引脚 (由 CubeMX demo.ioc 生成于 main.h) ---------- */
+/* CS→PC6  RS→PA8  WR→PA15  RD→PD0  RST→PD1
+   D0-D3→PD4-PD7, D4-D7→PB5-PB8 */
+#define TFT_DATA_L_PORT  TFT_D0_GPIO_Port   /* GPIOD, PD7..PD4 */
 #define TFT_DATA_L_MASK  ((uint32_t)0xF0)   /* PD7..PD4 */
 #define TFT_DATA_L_SHIFT 4
 
-#define TFT_DATA_H_PORT  GPIOB
+#define TFT_DATA_H_PORT  TFT_D4_GPIO_Port   /* GPIOB, PB8..PB5 */
 #define TFT_DATA_H_MASK  ((uint32_t)0x01E0) /* PB8..PB5 */
 #define TFT_DATA_H_SHIFT 5
 
 /* ================================================================== */
 /* 快速 GPIO 操作 (寄存器级)                                            */
 /* ================================================================== */
-#define TFT_CS_L()   (TFT_CS_PORT->BSRR  = (uint32_t)TFT_CS_PIN  << 16U)
-#define TFT_CS_H()   (TFT_CS_PORT->BSRR  = TFT_CS_PIN)
-#define TFT_RS_L()   (TFT_RS_PORT->BSRR  = (uint32_t)TFT_RS_PIN  << 16U)
-#define TFT_RS_H()   (TFT_RS_PORT->BSRR  = TFT_RS_PIN)
-#define TFT_WR_L()   (TFT_WR_PORT->BSRR  = (uint32_t)TFT_WR_PIN  << 16U)
-#define TFT_WR_H()   (TFT_WR_PORT->BSRR  = TFT_WR_PIN)
-#define TFT_RD_L()   (TFT_RD_PORT->BSRR  = (uint32_t)TFT_RD_PIN  << 16U)
-#define TFT_RD_H()   (TFT_RD_PORT->BSRR  = TFT_RD_PIN)
-#define TFT_RST_L()  (TFT_RST_PORT->BSRR = (uint32_t)TFT_RST_PIN << 16U)
-#define TFT_RST_H()  (TFT_RST_PORT->BSRR = TFT_RST_PIN)
+#define TFT_CS_L()   (TFT_CS_GPIO_Port->BSRR  = (uint32_t)TFT_CS_Pin  << 16U)
+#define TFT_CS_H()   (TFT_CS_GPIO_Port->BSRR  = TFT_CS_Pin)
+#define TFT_RS_L()   (TFT_RS_GPIO_Port->BSRR  = (uint32_t)TFT_RS_Pin  << 16U)
+#define TFT_RS_H()   (TFT_RS_GPIO_Port->BSRR  = TFT_RS_Pin)
+#define TFT_WR_L()   (TFT_WR_GPIO_Port->BSRR  = (uint32_t)TFT_WR_Pin  << 16U)
+#define TFT_WR_H()   (TFT_WR_GPIO_Port->BSRR  = TFT_WR_Pin)
+#define TFT_RD_L()   (TFT_RD_GPIO_Port->BSRR  = (uint32_t)TFT_RD_Pin  << 16U)
+#define TFT_RD_H()   (TFT_RD_GPIO_Port->BSRR  = TFT_RD_Pin)
+#define TFT_RST_L()  (TFT_RST_GPIO_Port->BSRR = (uint32_t)TFT_RST_Pin << 16U)
+#define TFT_RST_H()  (TFT_RST_GPIO_Port->BSRR = TFT_RST_Pin)
 
 /* ================================================================== */
 /* 数据总线写入 — 跨 PORTD(低4位) + PORTB(高4位)                        */
@@ -235,71 +224,13 @@ static void TFT_InitRegisters(void)
     HAL_Delay(20);
 }
 
-/* ================================================================== */
-/* GPIO 初始化                                                         */
-/* ================================================================== */
-static void TFT_GPIO_Init(void)
-{
-    GPIO_InitTypeDef g = {0};
-
-    /* --- 时钟使能 --- */
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-    __HAL_RCC_GPIOC_CLK_ENABLE();
-    __HAL_RCC_GPIOD_CLK_ENABLE();
-
-    /* --- 初始输出电平 --- */
-    /* 控制脚初始全高（CS/RS/WR/RD/RST 均为 inactive） */
-    HAL_GPIO_WritePin(TFT_CS_PORT,  TFT_CS_PIN,  GPIO_PIN_SET);
-    HAL_GPIO_WritePin(TFT_RS_PORT,  TFT_RS_PIN,  GPIO_PIN_SET);
-    HAL_GPIO_WritePin(TFT_WR_PORT,  TFT_WR_PIN,  GPIO_PIN_SET);
-    HAL_GPIO_WritePin(TFT_RD_PORT,  TFT_RD_PIN,  GPIO_PIN_SET);
-    HAL_GPIO_WritePin(TFT_RST_PORT, TFT_RST_PIN, GPIO_PIN_SET);
-
-    /* 数据总线初始低 */
-    GPIOB->ODR &= ~TFT_DATA_H_MASK;
-    GPIOD->ODR &= ~TFT_DATA_L_MASK;
-
-    /* --- 控制引脚 (PP输出, 高速) --- */
-    g.Mode  = GPIO_MODE_OUTPUT_PP;
-    g.Pull  = GPIO_NOPULL;
-    g.Speed = GPIO_SPEED_FREQ_HIGH;
-
-    /* PC6: CS */
-    g.Pin = TFT_CS_PIN;
-    HAL_GPIO_Init(TFT_CS_PORT, &g);
-
-    /* PA8: RS */
-    g.Pin = TFT_RS_PIN;
-    HAL_GPIO_Init(TFT_RS_PORT, &g);
-
-    /* PA15: WR */
-    g.Pin = TFT_WR_PIN;
-    HAL_GPIO_Init(TFT_WR_PORT, &g);
-
-    /* PD0: RD */
-    g.Pin = TFT_RD_PIN;
-    HAL_GPIO_Init(TFT_RD_PORT, &g);
-
-    /* PD1: RST */
-    g.Pin = TFT_RST_PIN;
-    HAL_GPIO_Init(TFT_RST_PORT, &g);
-
-    /* --- 数据引脚 D0-D3: PD7..PD4 --- */
-    g.Pin = GPIO_PIN_4 | GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7;
-    HAL_GPIO_Init(GPIOD, &g);
-
-    /* --- 数据引脚 D4-D7: PB8..PB5 --- */
-    g.Pin = GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8;
-    HAL_GPIO_Init(GPIOB, &g);
-}
 
 /* ================================================================== */
 /* 公开 API                                                            */
 /* ================================================================== */
 void TFT_Init(void)
 {
-    TFT_GPIO_Init();
+    /* GPIO 已由 CubeMX MX_GPIO_Init() 完成初始化 (demo.ioc) */
     TFT_Reset();
     TFT_InitRegisters();
 }

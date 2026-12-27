@@ -59,6 +59,32 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define LED_Board_Pin GPIO_PIN_2
 #define LED_Board_GPIO_Port GPIOB
+#define TFT_CS_Pin GPIO_PIN_6
+#define TFT_CS_GPIO_Port GPIOC
+#define TFT_RS_Pin GPIO_PIN_8
+#define TFT_RS_GPIO_Port GPIOA
+#define TFT_WR_Pin GPIO_PIN_15
+#define TFT_WR_GPIO_Port GPIOA
+#define TFT_RD_Pin GPIO_PIN_0
+#define TFT_RD_GPIO_Port GPIOD
+#define TFT_RST_Pin GPIO_PIN_1
+#define TFT_RST_GPIO_Port GPIOD
+#define TFT_D0_Pin GPIO_PIN_4
+#define TFT_D0_GPIO_Port GPIOD
+#define TFT_D1_Pin GPIO_PIN_5
+#define TFT_D1_GPIO_Port GPIOD
+#define TFT_D2_Pin GPIO_PIN_6
+#define TFT_D2_GPIO_Port GPIOD
+#define TFT_D3_Pin GPIO_PIN_7
+#define TFT_D3_GPIO_Port GPIOD
+#define TFT_D4_Pin GPIO_PIN_5
+#define TFT_D4_GPIO_Port GPIOB
+#define TFT_D5_Pin GPIO_PIN_6
+#define TFT_D5_GPIO_Port GPIOB
+#define TFT_D6_Pin GPIO_PIN_7
+#define TFT_D6_GPIO_Port GPIOB
+#define TFT_D7_Pin GPIO_PIN_8
+#define TFT_D7_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

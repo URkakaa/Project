@@ -62,12 +62,13 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 ## 6. 工作状态与交接记录
 - **当前状态**：
   - LED 循环：亮 1s + 灭 0.5s（`USER CODE BEGIN 3`）。
-  - TFT 2.4" ILI9341：8位并行8080 GPIO模拟驱动，`TFT_Init()` 后黑底白字显示 "Hello"（`USER CODE BEGIN 2`）。
-  - 编译：Debug FLASH 8300 B / RAM 1584 B（未烧录验证屏幕显示）。
+  - TFT 2.4" ILI9341：**引脚已写入 `demo.ioc`，由 CubeMX 生成 `gpio.c`/`main.h` 初始化**（`MX_GPIO_Init` 完成 GPIO 配置）；`tft.c` 不再手动初始化 GPIO，仅用寄存器级操作宏（基于 `main.h` 生成的 `TFT_xx_GPIO_Port`/`TFT_xx_Pin`）。
+  - 编译：Debug FLASH 8152 B / RAM 1584 B；已 openocd 烧录 Verified OK（待肉眼确认屏幕显示）。
 - **待办/下一步**：
   - [x] 确认工具链与烧录器：`/usr/sbin/arm-none-eabi-gcc`、`openocd` + 板载 CMSIS-DAP
   - [x] TFT 2.4寸 ILI9341 驱动（GPIO模拟8080并行接口）
-  - [ ] 烧录验证屏幕是否正常显示 "Hello"
+  - [x] 烧录验证程序运行（Verified OK）
+  - [ ] 肉眼确认屏幕点亮并显示 "Hello"（若仍不亮，检查背光供电/接线/CubeMX 引脚一致性）
 - **维护规则**：每次完成阶段性工作后，更新“当前状态/待办”，并在下方追加 1 行精简记录（格式：`YYYY-MM-DD | 做了什么 | 关键文件/验证结果`）。超过 15 条时合并旧条目或迁出到 `WORKLOG.md`。
 
 ### 工作记录
@@ -86,3 +87,5 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 - `2026-12-27` | 修复 nvim 打开 main.c 报 `E518 modeline`：CubeMX 注释里的 `ex:` 被 Vim 误判为 modeline，改为 `e.g.`；另在 `~/.config/nvim/lua/plugins/clangd.lua` 覆盖 `cmd` 将 `--function-arg-placeholders` 改为 `=true`（clangd 23 要求带布尔值） | [main.c](demo/Core/Src/main.c)（Debug 构建通过 FLASH 5860 B / RAM 1584 B；`nvim --headless main.c` 无报错）
 
 - `2026-12-27` | 新增 TFT 2.4寸 ILI9341 驱动：`Bsp/tft/tft.c` 含 GPIO 初始化、8080 时序、ILI9341 寄存器配置、5×7 ASCII 字体 + 基本绘图 API；`main.c` 启动后黑底白字显示 "Hello"；`CMakeLists.txt` 注册源文件和头文件 | [tft.c](demo/Bsp/tft/tft.c) [tft.h](demo/Bsp/tft/tft.h)（Debug FLASH 8300 B / RAM 1584 B，编译通过，已 Git push）
+
+- `2026-12-27` | TFT 引脚写入 `demo.ioc`（PA8/PA15/PC6/PD0/PD1/PD4-PD7/PB5-PB8，SWD模式启用使 PA15 可用），CubeMX CLI 重新生成 `gpio.c`/`main.h` 并拷回 `Core/`；`tft.c` 改用生成宏、删除手动 `TFT_GPIO_Init` | [demo.ioc](demo/demo.ioc) [tft.c](demo/Bsp/tft/tft.c)（FLASH 8152 B / RAM 1584 B，openocd 烧录 Verified OK）
