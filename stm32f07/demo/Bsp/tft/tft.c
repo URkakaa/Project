@@ -49,6 +49,12 @@ static inline void TFT_WriteDataBus(uint8_t d)
     TFT_DATA_H_PORT->BSRR = h_clear | h_mask;
 }
 
+/* 简单循环延时:每循环 1 NOP, 168MHz 下约 6ns */
+static inline void TFT_DelayCycles(uint32_t n)
+{
+    while (n--) __NOP();
+}
+
 /* ================================================================== */
 /* 8080 写时序                                                         */
 /* ================================================================== */
@@ -57,9 +63,11 @@ static void TFT_WriteCmd(uint8_t cmd)
     TFT_CS_L();
     TFT_RS_L();                 /* RS=0 → 命令 */
     TFT_WriteDataBus(cmd);
+    TFT_DelayCycles(3);         /* 数据建立时间 */
     TFT_WR_L();
-    __NOP();
+    TFT_DelayCycles(4);         /* WR 低电平 ≥ ~24ns */
     TFT_WR_H();                 /* 上升沿锁存 */
+    TFT_DelayCycles(3);         /* 保持时间 */
     TFT_CS_H();
 }
 
@@ -68,9 +76,11 @@ static void TFT_WriteData(uint8_t dat)
     TFT_CS_L();
     TFT_RS_H();                 /* RS=1 → 数据 */
     TFT_WriteDataBus(dat);
+    TFT_DelayCycles(3);         /* 数据建立时间 */
     TFT_WR_L();
-    __NOP();
-    TFT_WR_H();
+    TFT_DelayCycles(4);         /* WR 低电平 ≥ ~24ns */
+    TFT_WR_H();                 /* 上升沿锁存 */
+    TFT_DelayCycles(3);         /* 保持时间 */
     TFT_CS_H();
 }
 

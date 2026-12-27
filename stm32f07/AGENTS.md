@@ -63,7 +63,7 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 ## 6. 工作状态与交接记录
 - **当前状态**：
   - LED 循环：亮 1s + 灭 0.5s（`USER CODE BEGIN 3`）。
-  - 排查屏幕不亮：已将 "NC"(PC7) 配置为高电平输出（疑为背光脚）；固件烧录 OK，待用户确认背光。
+  - 排查屏幕不亮：已将 "NC"(PC7) 配置为高电平输出（疑为背光脚）；供电问题已解决，但屏幕只白无画面 → 已在写时序加建立/脉宽/保持延迟再试。
   - TFT 2.4" ILI9341：**引脚已写入 `demo.ioc`，由 CubeMX 生成 `gpio.c`/`main.h` 初始化**（`MX_GPIO_Init` 完成 GPIO 配置）；`tft.c` 不再手动初始化 GPIO，仅用寄存器级操作宏（基于 `main.h` 生成的 `TFT_xx_GPIO_Port`/`TFT_xx_Pin`）。
   - 编译：Debug FLASH 8152 B / RAM 1584 B；已 openocd 烧录 Verified OK（待肉眼确认屏幕显示）。
 - **待办/下一步**：
@@ -93,3 +93,5 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 - `2026-12-27` | TFT 引脚写入 `demo.ioc`（PA8/PA15/PC6/PD0/PD1/PD4-PD7/PB5-PB8，SWD模式启用使 PA15 可用），CubeMX CLI 重新生成 `gpio.c`/`main.h` 并拷回 `Core/`；`tft.c` 改用生成宏、删除手动 `TFT_GPIO_Init` | [demo.ioc](demo/demo.ioc) [tft.c](demo/Bsp/tft/tft.c)（FLASH 8152 B / RAM 1584 B，openocd 烧录 Verified OK）
 
 - `2026-12-27` | 排查屏幕全黑：PC7(NC) 疑为背光脚，demo.ioc 将其配置为 TFT_BL 高电平输出并重新生成/烧录（固件 Verified OK，待用户肉眼确认；若仍不亮需检查 VCC/GND 供电 3.3V 或 5V）| [demo.ioc](demo/demo.ioc)（FLASH 8152 B）
+
+- `2026-12-27` | 屏幕供电问题解决后只剩白光（面板空闲=控制器未收到数据）；给 tft.c 8080 写时序加 `TFT_DelayCycles`（数据建立/ WR 低≥~24ns /保持）并烧录 | [tft.c](demo/Bsp/tft/tft.c)（FLASH 8220 B，Verified OK，待用户确认是否出画面；若仍白屏需用万用表逐线核对 CS/RS/WR/D0-D7 通断）
