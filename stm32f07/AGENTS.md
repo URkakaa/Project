@@ -10,7 +10,7 @@
 - **时钟**（`demo.ioc` / `Core/Src/main.c`）：HSE `8 MHz` -> `PLLM=4, PLLN=168, PLLP=2, PLLQ=4` -> SYSCLK/HCLK `168 MHz`，APB1 `42 MHz`（Tim `84 MHz`），APB2 `84 MHz`（Tim `168 MHz`），`FLASH_LATENCY_5`，`VOS1`。
   - 注意：当前 `PLLQ=4`（`84 MHz`），后续若启用 USB/SDIO/RNG 需改 `PLLQ=7` 得 `48 MHz`。
 - **框架与标准**：STM32CubeMX `6.19.0` | `STM32Cube FW_F4 V1.28.3` | C11（`CMAKE_EXPORT_COMPILE_COMMANDS TRUE`） | CMake + Ninja。
-- **版本控制**：当前非 Git 仓库。
+- **版本控制**：Git 仓库，已关联 `github.com:URkakaa/Project.git`。
 
 ## 2. 目录与阅读规则（省 Tokens）
 - `Core/Inc/`, `Core/Src/`：应用代码与 CubeMX 外设初始化（优先读这里）。
@@ -26,6 +26,15 @@
 | `PB2` | `GPIO_Output` | `LED_Board_Pin` / `LED_Board_GPIO_Port` (`GPIOB`) | 默认 `RESET`，推挽低速 |
 | `PA13`/`PA14` | SWD | `SWDIO` / `SWCLK` | 调试下载 |
 | `PH0`/`PH1` | HSE | `OSC_IN` / `OSC_OUT` | 8 MHz 外部晶振 |
+| **TFT 2.4" (8080 并口)** | | | 在 `Bsp/tft/tft.c` 中手动初始化 |
+| `PC6` | GPIO_Output | CS | 片选 (低有效) |
+| `PA8` | GPIO_Output | RS | 寄存器选择 (0=命令/1=数据) |
+| `PA15` | GPIO_Output | WR | 写使能 (低有效) |
+| `PD0` | GPIO_Output | RD | 读使能 (低有效，未用) |
+| `PD1` | GPIO_Output | RST | 复位 (低有效) |
+| `PD4-PD7` | GPIO_Output | D0-D3 | 数据总线低4位 |
+| `PB5-PB8` | GPIO_Output | D4-D7 | 数据总线高4位 |
+| `PC7` | (NC) | — | 屏幕 NC 脚，不配置 |
 
 - **中断分组**：`NVIC_PRIORITYGROUP_4`；SysTick 优先级 `15`。
 - **已链接 HAL 模块**：`hal`, `cortex`, `rcc`, `pwr`, `flash`, `gpio`, `dma`, `tim`, `exti`（未在 `.ioc` 启用额外外设）。
@@ -51,10 +60,14 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 4. **验证原则**：改完代码若工具链可用，至少跑一次 `Debug` 构建并报告 Flash/RAM 占用。
 
 ## 6. 工作状态与交接记录
-- **当前状态**：`main.c` 主循环在 `USER CODE BEGIN 3` 内实现 PB2(LED_Board) 亮 3s（SET）+ 灭 0.5s（RESET）循环；已编译并烧录验证（FLASH 5960 B / RAM 1584 B）。注意：主循环代码必须放在 `USER CODE BEGIN 3` 内，否则被 CubeMX 覆盖。
+- **当前状态**：
+  - LED 循环：亮 1s + 灭 0.5s（`USER CODE BEGIN 3`）。
+  - TFT 2.4" ILI9341：8位并行8080 GPIO模拟驱动，`TFT_Init()` 后黑底白字显示 "Hello"（`USER CODE BEGIN 2`）。
+  - 编译：Debug FLASH 8300 B / RAM 1584 B（未烧录验证屏幕显示）。
 - **待办/下一步**：
   - [x] 确认工具链与烧录器：`/usr/sbin/arm-none-eabi-gcc`、`openocd` + 板载 CMSIS-DAP
-  - [ ] 按需求开始功能开发（如 `LED_BZ` 驱动测试、补充外设配置）
+  - [x] TFT 2.4寸 ILI9341 驱动（GPIO模拟8080并行接口）
+  - [ ] 烧录验证屏幕是否正常显示 "Hello"
 - **维护规则**：每次完成阶段性工作后，更新“当前状态/待办”，并在下方追加 1 行精简记录（格式：`YYYY-MM-DD | 做了什么 | 关键文件/验证结果`）。超过 15 条时合并旧条目或迁出到 `WORKLOG.md`。
 
 ### 工作记录
@@ -71,3 +84,5 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 - `2026-12-23` | 移除 PB0；PB2 标签由 `LED_BZ` 改为 `LED_Board`；同步 `main.c` 用户代码（`LED_Board_Pin`/`LED_Board_GPIO_Port`）、`main.h`、`gpio.c` | [demo.ioc](demo/demo.ioc) [main.c](demo/Core/Src/main.c)（FLASH 5960 B / RAM 1584 B，烧录 Verified OK）
 - `2026-12-25` | LED 循环追加一次复位+200ms 延时（亮3s/灭0.5s/灭0.2s）；AGENTS.md 从 `stm32f07/demo/` 上移到 `stm32f07/` | [main.c](demo/Core/Src/main.c)（未重新编译烧录）
 - `2026-12-27` | 修复 nvim 打开 main.c 报 `E518 modeline`：CubeMX 注释里的 `ex:` 被 Vim 误判为 modeline，改为 `e.g.`；另在 `~/.config/nvim/lua/plugins/clangd.lua` 覆盖 `cmd` 将 `--function-arg-placeholders` 改为 `=true`（clangd 23 要求带布尔值） | [main.c](demo/Core/Src/main.c)（Debug 构建通过 FLASH 5860 B / RAM 1584 B；`nvim --headless main.c` 无报错）
+
+- `2026-12-27` | 新增 TFT 2.4寸 ILI9341 驱动：`Bsp/tft/tft.c` 含 GPIO 初始化、8080 时序、ILI9341 寄存器配置、5×7 ASCII 字体 + 基本绘图 API；`main.c` 启动后黑底白字显示 "Hello"；`CMakeLists.txt` 注册源文件和头文件 | [tft.c](demo/Bsp/tft/tft.c) [tft.h](demo/Bsp/tft/tft.h)（Debug FLASH 8300 B / RAM 1584 B，编译通过，已 Git push）
