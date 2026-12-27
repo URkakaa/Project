@@ -8,3 +8,4 @@
 ## 2. 变更记录
 - 2026-12-24：`Hollo_World.cpp` 把 `system("pause")` 改为 `cin.get()`；新增 `.gitignore` 与本文件。
 - 2026-12-25：`Hollo_World.cpp` 新增 `#define Day 7` 与 `const int month = 12` 示例（宏/const 练习）。
+- 2026-12-27：`month` 改为 `const short`；新增 `sizeof` 输出（短整型占 2 字节）与 `<limits>` 的 `numeric_limits<short>` 范围输出（short: -32768~32767，unsigned short: 0~65535）。
