@@ -61,6 +61,8 @@ void Error_Handler(void);
 #define LED_Board_GPIO_Port GPIOB
 #define TFT_CS_Pin GPIO_PIN_6
 #define TFT_CS_GPIO_Port GPIOC
+#define TFT_BL_Pin GPIO_PIN_7
+#define TFT_BL_GPIO_Port GPIOC
 #define TFT_RS_Pin GPIO_PIN_8
 #define TFT_RS_GPIO_Port GPIOA
 #define TFT_WR_Pin GPIO_PIN_15

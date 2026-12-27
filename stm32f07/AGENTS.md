@@ -27,7 +27,8 @@
 | `PA13`/`PA14` | SWD | `SWDIO` / `SWCLK` | 调试下载 |
 | `PH0`/`PH1` | HSE | `OSC_IN` / `OSC_OUT` | 8 MHz 外部晶振 |
 | **TFT 2.4" (8080 并口)** | | | 在 `Bsp/tft/tft.c` 中手动初始化 |
-| `PC6` | GPIO_Output | CS | 片选 (低有效) |
+| `PC6` | GPIO_Output | TFT_CS | CS 片选 (低有效) |
+| `PC7` | GPIO_Output | TFT_BL | 屏幕 NC/背光脚，强制输出高（模块无此脚则无害） |
 | `PA8` | GPIO_Output | RS | 寄存器选择 (0=命令/1=数据) |
 | `PA15` | GPIO_Output | WR | 写使能 (低有效) |
 | `PD0` | GPIO_Output | RD | 读使能 (低有效，未用) |
@@ -62,6 +63,7 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 ## 6. 工作状态与交接记录
 - **当前状态**：
   - LED 循环：亮 1s + 灭 0.5s（`USER CODE BEGIN 3`）。
+  - 排查屏幕不亮：已将 "NC"(PC7) 配置为高电平输出（疑为背光脚）；固件烧录 OK，待用户确认背光。
   - TFT 2.4" ILI9341：**引脚已写入 `demo.ioc`，由 CubeMX 生成 `gpio.c`/`main.h` 初始化**（`MX_GPIO_Init` 完成 GPIO 配置）；`tft.c` 不再手动初始化 GPIO，仅用寄存器级操作宏（基于 `main.h` 生成的 `TFT_xx_GPIO_Port`/`TFT_xx_Pin`）。
   - 编译：Debug FLASH 8152 B / RAM 1584 B；已 openocd 烧录 Verified OK（待肉眼确认屏幕显示）。
 - **待办/下一步**：
@@ -89,3 +91,5 @@ cmake --preset Release && cmake --build --preset Release  # -Os -g0 -> build/Rel
 - `2026-12-27` | 新增 TFT 2.4寸 ILI9341 驱动：`Bsp/tft/tft.c` 含 GPIO 初始化、8080 时序、ILI9341 寄存器配置、5×7 ASCII 字体 + 基本绘图 API；`main.c` 启动后黑底白字显示 "Hello"；`CMakeLists.txt` 注册源文件和头文件 | [tft.c](demo/Bsp/tft/tft.c) [tft.h](demo/Bsp/tft/tft.h)（Debug FLASH 8300 B / RAM 1584 B，编译通过，已 Git push）
 
 - `2026-12-27` | TFT 引脚写入 `demo.ioc`（PA8/PA15/PC6/PD0/PD1/PD4-PD7/PB5-PB8，SWD模式启用使 PA15 可用），CubeMX CLI 重新生成 `gpio.c`/`main.h` 并拷回 `Core/`；`tft.c` 改用生成宏、删除手动 `TFT_GPIO_Init` | [demo.ioc](demo/demo.ioc) [tft.c](demo/Bsp/tft/tft.c)（FLASH 8152 B / RAM 1584 B，openocd 烧录 Verified OK）
+
+- `2026-12-27` | 排查屏幕全黑：PC7(NC) 疑为背光脚，demo.ioc 将其配置为 TFT_BL 高电平输出并重新生成/烧录（固件 Verified OK，待用户肉眼确认；若仍不亮需检查 VCC/GND 供电 3.3V 或 5V）| [demo.ioc](demo/demo.ioc)（FLASH 8152 B）
