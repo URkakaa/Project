@@ -9,3 +9,4 @@
 - 2026-12-24：`Hollo_World.cpp` 把 `system("pause")` 改为 `cin.get()`；新增 `.gitignore` 与本文件。
 - 2026-12-25：`Hollo_World.cpp` 新增 `#define Day 7` 与 `const int month = 12` 示例（宏/const 练习）。
 - 2026-12-27：`month` 改为 `const short`；新增 `sizeof` 输出（短整型占 2 字节）与 `<limits>` 的 `numeric_limits<short>` 范围输出（short: -32768~32767，unsigned short: 0~65535）。
+- 2027-01-01：`Hollo_World.cpp` 数组练习：新增最大值查找（循环边界改为 6 个元素）、逆置练习（`int arr2[] = arr1[]` 非法 → 用花括号初始化，提取 `len` 变量，打印循环改用 `i < len`，原 `i <= end` 因 end 在 while 中被减到 0 导致逆置后不输出）。编译验证通过。
