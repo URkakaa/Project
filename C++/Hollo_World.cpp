@@ -55,10 +55,9 @@ int main() {
 
   // 数组元素逆置
   int arr2[] = {200, 930, 300, 100, 50, 20};
-  int len = sizeof(arr2) / sizeof(arr2[0]); // 元素个数，循环要用它，别用被改掉的 end
   int start = 0;
-  int end = len - 1;
-  for (int i = 0; i < len; i++) {
+  int end = sizeof(arr2) / sizeof(arr2[0]) - 1;
+  for (int i = 0; i <= sizeof(arr2) / sizeof(arr2[0]) - 1; i++) {
     cout << "数组逆置前：" << arr2[i] << endl;
   }
   while (start < end) {
@@ -68,7 +67,7 @@ int main() {
     start++;
     end--;
   }
-  for (int i = 0; i < len; i++) { // 这里原写 i <= end，end 已被减到 0，导致一个都不打印
+  for (int i = 0; i <= sizeof(arr2) / sizeof(arr2[0]) - 1; i++) {
     cout << "数组逆置后：" << arr2[i] << endl;
   }
   cin.get();
