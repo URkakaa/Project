@@ -5,6 +5,8 @@
 - 构建：见下方「自定义函数库」的 CMake 流程（旧的手动 `g++ Hollo_World.cpp -o Hello_World` 已废弃；`.gitignore` 忽略 `a.out`、`Hello_World`、`*.o`、`build/`）。
 - 仓库根 `/home/kakaa/Desktop/Project`，父级 `AGENTS.md` 记录了 git/SSH 凭据信息。
 
+- 文档：`README.md` 是面向使用者的构建/写法说明（AGENTS.md 面向协作者）。
+
 ## 2. 变更记录
 - 2026-12-24：`Hollo_World.cpp` 把 `system("pause")` 改为 `cin.get()`；新增 `.gitignore` 与本文件。
 - 2026-12-25：`Hollo_World.cpp` 新增 `#define Day 7` 与 `const int month = 12` 示例（宏/const 练习）。

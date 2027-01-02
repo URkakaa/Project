@@ -10,3 +10,8 @@
 - `.gitignore` 追加 `build/`。
 - 验证：`cmake -S . -B build -G Ninja` + `cmake --build build` 成功，运行 `./build/Hello_World` 正常输出。
 - 更新 AGENTS.md 编译章节为 CMake 流程（g++ 手动编译命令被替换）。
+
+## 2027-01-02 (3)
+- 新增 `C++/README.md`：目录说明、CMake+Ninja 构建运行三步、如何新增函数并调用、Linux 无 `system("pause")` 等注意点。
+- 更新仓库根 `README.md` 的 C++ 段落：编译命令改为 CMake 流程并链接到 `C++/README.md`。
+- 更新 `AGENTS.md`：注明 README.md 定位。

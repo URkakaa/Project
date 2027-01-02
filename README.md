@@ -28,7 +28,7 @@
 
 ### C++ 练习（`C++`）
 - `Hollo_World.cpp`：Hello World + 宏/`const` 基础练习
-- 在 Arch Linux 下用 `g++ Hollo_World.cpp -o Hello_World` 编译
+- 用 CMake + Ninja 编译（`cmake -B build -G Ninja` → `ninja -C build` → `./build/Hello_World`），详见 [`C++/README.md`](C++/README.md)
 
 ## 说明
 - 本仓库为公开学习记录，不包含完整开发板固件之外的敏感信息。
