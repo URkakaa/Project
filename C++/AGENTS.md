@@ -2,7 +2,7 @@
 
 ## 1. 环境要点
 - 本机 Arch Linux + bash（`/bin/sh -> bash`），**不是 Windows**：`system("pause")` 无效会报 `sh: 行 1: pause: 未找到命令`，需用 `cin.get()` / `getchar()`。
-- 编译：`g++ Hollo_World.cpp -o Hello_World`（`.gitignore` 忽略 `a.out`、`Hello_World`、`*.o`）。
+- 构建：见下方「自定义函数库」的 CMake 流程（旧的手动 `g++ Hollo_World.cpp -o Hello_World` 已废弃；`.gitignore` 忽略 `a.out`、`Hello_World`、`*.o`、`build/`）。
 - 仓库根 `/home/kakaa/Desktop/Project`，父级 `AGENTS.md` 记录了 git/SSH 凭据信息。
 
 ## 2. 变更记录
@@ -15,4 +15,8 @@
 - `myfunc.h`：函数**声明**放这里（已加 `#ifndef MYFUNC_H` 头文件保护）。
 - `myfunc.cpp`：函数**定义**（实现）放这里，已 `#include "myfunc.h"`。
 - 调用方式：在 `Hollo_World.cpp` 顶部加 `#include "myfunc.h"`。
-- 编译（多文件）：`g++ Hollo_World.cpp myfunc.cpp -o Hello_World`（只编单文件会报未定义引用）。
+- 构建方式（CMake + Ninja，CMakeLists.txt 在 `C++/` 下，C++17，产物名 `Hello_World`）：
+  - 配置（首次/改 CMakeLists 后）：`cmake -S . -B build -G Ninja`
+  - 编译：`cmake --build build`，产物 `build/Hello_World`
+  - 新增 .cpp 时要加进 `CMakeLists.txt` 的 `add_executable(Hello_World ...)` 列表。
+  - `build/` 已在 `.gitignore` 忽略；`compile_commands.json` 生成在 `build/` 下。
